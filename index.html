@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python курсы: 0-ден жоғары деңгейге дейін</title>
+<meta name="claude:search" content="Қазақ тіліндегі Python үйрену курсы. Бастаушыдан жоғары деңгейге дейінгі 14 сабақ: теория, код мысалдары, практикалық тапсырмалар және жауаптары. Прогресс браузерде сақталады. Python tutorial, learn Python in Kazakh.">
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#14213d;--mute:#5b6b85;--line:#d9e1ee;--blue:#306998;--yel:#ffd43b;--code:#0f1b2d;--codeink:#e6edf7;--ok:#1f8a5b;--side:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1523;--panel:#142038;--ink:#e6edf7;--mute:#97a7c3;--line:#26364f;--blue:#6aa7de;--code:#08101c;--side:#101a2e}}
+:root[data-theme="dark"]{--bg:#0d1523;--panel:#142038;--ink:#e6edf7;--mute:#97a7c3;--line:#26364f;--blue:#6aa7de;--code:#08101c;--side:#101a2e}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.app{display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);padding:20px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+h1{font-size:20px;margin:0 0 4px;line-height:1.25}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+.pc{font-size:13px;color:var(--mute);margin:6px 0 16px}
+.lv{font-weight:700;font-size:14px;margin:18px 0 6px;color:var(--blue)}
+.lk{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:8px 10px;border-radius:8px;font:inherit;font-size:14.5px;cursor:pointer}
+.lk:hover{background:var(--bg)}
+.lk.on{background:var(--blue);color:#fff}
+.lk .d{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
+.lk.done .d{background:var(--ok);border-color:var(--ok)}
+main{padding:32px clamp(16px,5vw,56px);max-width:860px;width:100%}
+.tag{display:inline-block;background:var(--yel);color:#3a3000;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px}
+h2{font-size:30px;line-height:1.2;margin:12px 0 18px}
+h3{font-size:18px;margin:28px 0 8px}
+p{max-width:70ch}
+pre{background:var(--code);color:var(--codeink);padding:16px;border-radius:10px;overflow-x:auto;font:14px/1.55 Consolas,"Courier New",monospace;margin:10px 0}
+.task{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--yel);border-radius:10px;padding:14px 18px}
+button.b{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;font-size:14.5px;cursor:pointer;margin:6px 8px 0 0}
+button.b.g{background:transparent;color:var(--blue);border:1px solid var(--blue)}
+.nav{display:flex;justify-content:space-between;margin-top:32px;flex-wrap:wrap;gap:8px}
+#menu{display:none}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (max-width:820px){.app{grid-template-columns:1fr}
+aside{position:fixed;inset:0 25% 0 0;z-index:5;transform:translateX(-100%);transition:transform .2s;height:100%;padding-top:calc(20px + env(safe-area-inset-top,0px))}
+aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+#menu{display:inline-block;margin-bottom:10px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side"><h1>Python курсы</h1><p class="sub">0-ден жоғары деңгейге дейін</p>
+<div class="bar"><i id="pb"></i></div><div class="pc" id="pc"></div><nav id="nav"></nav></aside>
+<main><button class="b g" id="menu">☰ Сабақтар</button><article id="art"></article></main>
+</div>
+<script>
+var L=[
+{lv:"1-деңгей. Бастаушы",items:[
+{n:"Python деген не және орнату",t:["Python — оқуға жеңіл, әмбебап бағдарламалау тілі. Онымен сайт, жасанды интеллект, боттар, ойындар және деректер талдауын жасауға болады.","Орнату: python.org сайтынан Python жүктеп, орнату кезінде «Add Python to PATH» құсбелгісін қойыңыз. Код жазу үшін VS Code редакторын қолданған ыңғайлы.","Файл .py кеңейтімімен сақталады және терминалда python файл.py командасымен іске қосылады."],c:'print("Сәлем, Python!")\nprint(2 + 3)',q:"Экранға өз атыңызды және жасыңызды шығаратын 2 print жазыңыз.",a:'print("Менің атым Айдар")\nprint("Мен 18 жастамын")'},
+{n:"Айнымалылар және типтер",t:["Айнымалы — деректі сақтайтын атау. Негізгі типтер: int (бүтін), float (бөлшек), str (мәтін), bool (True/False).","Атау әріптен басталады, бос орын болмайды. type(x) функциясы типті көрсетеді."],c:'name = "Аида"\nage = 17\nheight = 1.65\nstudent = True\nprint(name, age, type(height))',q:"Үш айнымалы жасаңыз: қала, халық саны, астана ма (bool). Барлығын шығарыңыз.",a:'city = "Астана"\npeople = 1350000\nis_capital = True\nprint(city, people, is_capital)'},
+{n:"Енгізу, шығару, амалдар",t:["input() пайдаланушыдан мәтін алады. Сан керек болса int() немесе float() арқылы түрлендіреміз.","Амалдар: + - * / (бөлу), // (бүтін бөлу), % (қалдық), ** (дәрежe). f-жол: f\"Сан: {x}\"."],c:'a = int(input("Бірінші сан: "))\nb = int(input("Екінші сан: "))\nprint(f"Қосынды: {a+b}, көбейтінді: {a*b}")',q:"Радиусты енгізіп, шеңбердің ауданын (3.14 * r ** 2) есептеңіз.",a:'r = float(input("Радиус: "))\nprint(f"Аудан: {3.14 * r ** 2}")'},
+{n:"Шартты операторлар",t:["if / elif / else бағдарламаға таңдау жасауға мүмкіндік береді. Салыстыру: == != < > <= >=. Логика: and, or, not.","Python-да блокты бос орын (4 пробел) белгілейді — шегіністі дұрыс қою өте маңызды."],c:'mark = int(input("Баға: "))\nif mark >= 90:\n    print("Өте жақсы")\nelif mark >= 70:\n    print("Жақсы")\nelse:\n    print("Көбірек дайындал")',q:"Санды енгізіп, оның жұп немесе тақ екенін шығарыңыз.",a:'n = int(input())\nif n % 2 == 0:\n    print("Жұп")\nelse:\n    print("Тақ")'}]},
+{lv:"2-деңгей. Негіз",items:[
+{n:"Циклдер",t:["for — белгілі реттілік бойынша, while — шарт орындалғанша қайталайды. range(n) 0-ден n-1-ге дейін сан береді.","break циклды тоқтатады, continue келесі қадамға өтеді."],c:'for i in range(1, 6):\n    print(i * i)\n\nn = 3\nwhile n > 0:\n    print(n)\n    n -= 1',q:"1-ден 100-ге дейінгі сандардың қосындысын табыңыз.",a:'s = 0\nfor i in range(1, 101):\n    s += i\nprint(s)  # 5050'},
+{n:"Тізімдер (list)",t:["Тізім — өзгертуге болатын реттелген жинақ. Индекс 0-ден басталады, теріс индекс соңынан санайды.","Әдістер: append, remove, sort, len. Кесінді: a[1:3]. Кортеж (tuple) — өзгермейтін тізім."],c:'f = ["алма", "алмұрт"]\nf.append("банан")\nprint(f[0], f[-1], len(f))\nfor x in f:\n    print(x.upper())',q:"Сандар тізімінен ең үлкенін цикл арқылы тауып шығарыңыз (max қолданбай).",a:'nums = [4, 9, 2, 7]\nbest = nums[0]\nfor x in nums:\n    if x > best:\n        best = x\nprint(best)'},
+{n:"Сөздіктер және жиындар",t:["Сөздік (dict) — «кілт: мән» жұптары. Жиын (set) — қайталанбайтын элементтер.","dict.get(кілт), dict.items() жиі қолданылады. set арқылы қайталануды жою оңай: set(тізім)."],c:'p = {"аты": "Дана", "жасы": 16}\np["қала"] = "Алматы"\nfor k, v in p.items():\n    print(k, v)\nprint(set([1, 2, 2, 3]))',q:"Сөйлемдегі әр сөз неше рет кездесетінін санайтын сөздік жасаңыз.",a:'text = "а б а в б а"\ncount = {}\nfor w in text.split():\n    count[w] = count.get(w, 0) + 1\nprint(count)'},
+{n:"Функциялар",t:["Функция — қайта қолданылатын код блогы. def арқылы жарияланады, return нәтиже қайтарады.","Параметрге әдепкі мән беруге болады. Бір функция бір ғана міндетті орындағаны жөн."],c:'def greet(name, lang="kk"):\n    if lang == "kk":\n        return f"Сәлем, {name}!"\n    return f"Hello, {name}!"\n\nprint(greet("Әли"))',q:"Санның жай сан екенін тексеретін is_prime(n) функциясын жазыңыз.",a:'def is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return False\n    return True'}]},
+{lv:"3-деңгей. Орта",items:[
+{n:"Файлдар және қателер",t:["with open(...) файлды қауіпсіз ашып, өзі жабады. Режимдер: r (оқу), w (жазу), a (қосу).","try / except қателерді ұстап, бағдарламаның құлауына жол бермейді."],c:'try:\n    with open("data.txt", encoding="utf-8") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print("Файл табылмады")',q:"Сан енгізуді сұрап, қате енгізілсе «Сан емес» деп жауап беретін код жазыңыз.",a:'try:\n    n = int(input())\n    print(n * 2)\nexcept ValueError:\n    print("Сан емес")'},
+{n:"ООП: класстар",t:["Класс — объектінің үлгісі. __init__ объект жасалғанда іске қосылады, self — объектінің өзі.","Негізгі ұғымдар: инкапсуляция, мұрагерлік, полиморфизм."],c:'class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return "..."\n\nclass Dog(Animal):\n    def speak(self):\n        return f"{self.name}: Гав!"\n\nprint(Dog("Барс").speak())',q:"Balance өрісі бар BankAccount класын жасаңыз: deposit және withdraw әдістерімен.",a:'class BankAccount:\n    def __init__(self, balance=0):\n        self.balance = balance\n    def deposit(self, x):\n        self.balance += x\n    def withdraw(self, x):\n        if x <= self.balance:\n            self.balance -= x'},
+{n:"Модульдер және pip",t:["Модуль — дайын код файлы. import арқылы қосылады. Стандартты кітапхана: math, random, datetime, json.","pip install пакет командасы сыртқы кітапхана орнатады (requests, flask, pandas). Жоба үшін виртуалды орта жасаңыз: python -m venv venv."],c:'import random, math\nfrom datetime import date\nprint(random.randint(1, 10))\nprint(math.sqrt(144))\nprint(date.today())',q:"1-ден 100-ге дейін сан ойлап, пайдаланушы табатын «Санды тап» ойынын жазыңыз.",a:'import random\nsecret = random.randint(1, 100)\nwhile True:\n    g = int(input("Болжам: "))\n    if g == secret:\n        print("Дұрыс!")\n        break\n    print("Көбірек" if g < secret else "Азырақ")'}]},
+{lv:"4-деңгей. Жоғары",items:[
+{n:"Comprehension және lambda",t:["List comprehension тізімді бір жолда жасайды: [өрнек for x in жинақ if шарт]. Сөздік және жиын үшін де бар.","lambda — қысқа атаусыз функция. map, filter, sorted(key=...) функцияларымен жиі қолданылады."],c:'sq = [x * x for x in range(10) if x % 2 == 0]\nprint(sq)\nwords = ["алма", "ә", "банан"]\nprint(sorted(words, key=lambda w: len(w)))',q:"Тізімнен тек оң сандардың квадраттарын comprehension арқылы алыңыз.",a:'nums = [-3, 5, 2, -1, 4]\nprint([x ** 2 for x in nums if x > 0])'},
+{n:"Генераторлар және декораторлар",t:["Генератор yield арқылы мәндерді біртіндеп береді және жадты үнемдейді. Үлкен деректермен жұмыс істегенде тиімді.","Декоратор — функцияны өзгертпей оған жаңа мүмкіндік қосатын функция. Мысалы, орындалу уақытын өлшеу."],c:'def count(n):\n    for i in range(n):\n        yield i\n\nimport time\ndef timer(f):\n    def w(*a):\n        t = time.time()\n        r = f(*a)\n        print(time.time() - t)\n        return r\n    return w\n\n@timer\ndef work():\n    return sum(count(10**6))',q:"Фибоначчи сандарын шексіз беретін генератор жазыңыз.",a:'def fib():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b'},
+{n:"Сыртқы кітапханалар және API",t:["requests кітапханасы интернеттен деректі алады. JSON жауап сөздікке айналады.","Басқа бағыттар: Flask / FastAPI (сайт және API), pandas (деректер талдауы), Telegram боттар, жасанды интеллект (API арқылы)."],c:'import requests\nr = requests.get("https://api.github.com")\nprint(r.status_code)\nprint(list(r.json().keys())[:3])',q:"Pip арқылы requests орнатып, кез келген ашық API-ден JSON алып шығарыңыз.",a:'# pip install requests\nimport requests\ndata = requests.get("https://api.github.com").json()\nprint(data)'},
+{n:"Қорытынды жоба және жол картасы",t:["Білімді жобамен бекітіңіз: Telegram бот, тапсырмалар тізімі (to-do), ауа райы қолданбасы, шағын сайт (Flask).","Әрі қарай: алгоритмдер мен деректер құрылымы, Git және GitHub, SQL, тестілеу (pytest), типтер (typing), асинхронды код (asyncio).","Ең басты кеңес: күн сайын кемінде 30 минут код жазыңыз."],c:'tasks = []\nwhile True:\n    cmd = input("add / list / quit: ")\n    if cmd == "add":\n        tasks.append(input("Тапсырма: "))\n    elif cmd == "list":\n        for i, t in enumerate(tasks, 1):\n            print(i, t)\n    else:\n        break',q:"Жоғарыдағы to-do бағдарламасына «delete» командасын қосыңыз.",a:'    elif cmd == "delete":\n        i = int(input("Нөмір: "))\n        tasks.pop(i - 1)'}]}];
+var QZ=[["Python файлының кеңейтімі қандай?",[".py",".pt",".pyt"],0],["type(1.65) нәтижесі қандай?",["int","float","str"],1],["7 // 2 нәтижесі қандай?",["3.5","3","4"],1],["Қай оператор «тең» екенін тексереді?",["=","==","!="],1],["range(3) қандай сандар береді?",["1, 2, 3","0, 1, 2","0, 1, 2, 3"],1],["a = [5, 6, 7] болса, a[-1] неге тең?",["5","7","6"],1],["Қай құрылым «кілт: мән» жұптарын сақтайды?",["list","dict","tuple"],1],["Функциядан нәтиже қайтаратын сөз қайсы?",["print","return","yield"],1],["Файлды қауіпсіз ашудың жолы қайсы?",["with open(...)","file(...)","read(...)"],0],["Объект жасалғанда автоматты іске қосылатын әдіс қайсы?",["__init__","__start__","__main__"],0],["Сыртқы кітапхананы орнату командасы қайсы?",["pip install","python install","import install"],0],["[x * x for x in range(3)] нәтижесі қандай?",["[0, 1, 4]","[1, 4, 9]","[0, 1, 2]"],0],["yield не істейді?",["Бағдарламаны тоқтатады","Мәндерді біртіндеп береді","Қате шығарады"],1],["requests.get() не істейді?",["Файл жазады","Интернеттен деректі сұратады","Тізімді сұрыптайды"],1]];
+// ТЕСТ СҰРАҚТАРЫН ОСЫНДА ҚОСЫҢЫЗ: 14 жақша = 14 сабақ (реті бойынша).
+// Формат: ['Сұрақ?', ['Жауап 1', 'Жауап 2', 'Жауап 3'], 1]  (соңғы сан = дұрыс жауаптың нөмірі, 0-ден басталады)
+// Мысал (1-сабаққа): var QZ2=[[['Python кім жасаған?', ['Гвидо ван Россум', 'Билл Гейтс', 'Илон Маск'], 0]],[],...
+var QZ2=[[],[],[],[],[],[],[],[],[],[],[],[],[],[]];
+var EX=[
+[[`Терминалда Python нұсқасын тексеріңіз және print арқылы a, b, c сөздерін «-» белгісімен бөліп, соңына «!» қойып бір жолға шығарыңыз.`,`print('a', 'b', 'c', sep='-', end='!')\n# терминалда: python --version`],[`Өз визиткаңызды (аты, қала, хобби) 3 жолға шығарып, жоғарғы және төменгі жиегін * таңбаларымен жасаңыз.`,`print('*' * 20)\nprint('Аты: Айдар')\nprint('Қала: Астана')\nprint('Хобби: код')\nprint('*' * 20)`]],
+[[`Үшінші айнымалысыз a мен b мәндерін ауыстырыңыз.`,`a, b = 3, 5\na, b = b, a\nprint(a, b)`],[`«Python» сөзінен алғашқы 3 әріпті, соңғы әріпті және ұзындығын кесінді арқылы шығарыңыз.`,`s = 'Python'\nprint(s[:3], s[-1], len(s))`]],
+[[`Екі сан енгізіп, орташа мәнін 2 ондық таңбаға дейін шығарыңыз.`,`a = float(input())\nb = float(input())\nprint(round((a + b) / 2, 2))`],[`Секундты енгізіп (мысалы 3725), сағат, минут, секунд түрінде шығарыңыз.`,`s = int(input())\nprint(s // 3600, s % 3600 // 60, s % 60)`]],
+[[`Үш санның ішіндегі ең үлкенін if арқылы табыңыз.`,`a, b, c = 5, 9, 2\nif a >= b and a >= c:\n    print(a)\nelif b >= c:\n    print(b)\nelse:\n    print(c)`],[`Жыл кәбісе ме екенін тексеріңіз: 4-ке бөлінеді, бірақ 100-ге бөлінбейді, немесе 400-ге бөлінеді.`,`y = int(input())\nif y % 4 == 0 and y % 100 != 0 or y % 400 == 0:\n    print('Кәбісе')\nelse:\n    print('Кәбісе емес')`]],
+[[`7 санының көбейту кестесін (1-ден 9-ға дейін) шығарыңыз.`,`for i in range(1, 10):\n    print(f'7 x {i} = {7 * i}')`],[`Биіктігі 5 болатын жұлдызшалардан үшбұрыш салыңыз.`,`for i in range(1, 6):\n    print('*' * i)`]],
+[[`Тізімнен жұп сандарды ғана жаңа тізімге жинаңыз.`,`a = [1, 2, 3, 4, 5, 6]\nb = []\nfor x in a:\n    if x % 2 == 0:\n        b.append(x)\nprint(b)`],[`Тізімдегі қайталанатын элементтерді реті сақталатындай етіп алып тастаңыз.`,`a = [3, 1, 3, 2, 1]\nr = []\nfor x in a:\n    if x not in r:\n        r.append(x)\nprint(r)`]],
+[[`Сөздік {аты: баға} берілген. Ең жоғары баға алған оқушыны табыңыз.`,`g = {'Әли': 85, 'Дана': 92, 'Берік': 78}\nprint(max(g, key=g.get))`],[`Екі жиынның қиылысуын, бірігуін және айырмасын шығарыңыз.`,`a = {1, 2, 3, 4}\nb = {3, 4, 5}\nprint(a & b, a | b, a - b)`]],
+[[`Тізімнің орташа мәнін қайтаратын average(lst) функциясын жазыңыз.`,`def average(lst):\n    return sum(lst) / len(lst)`],[`Рекурсия арқылы n! (факториал) есептейтін функция жазыңыз.`,`def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)`]],
+[[`Файлға 3 жол жазып, қайта оқып, жолдар санын шығарыңыз.`,`with open('a.txt', 'w', encoding='utf-8') as f:\n    for i in range(3):\n        print('жол', i, file=f)\nwith open('a.txt', encoding='utf-8') as f:\n    print(len(f.readlines()))`],[`0-ге бөлу және қате сан енгізу қателерін бөлек ұстайтын калькулятор жазыңыз.`,`try:\n    a = int(input())\n    b = int(input())\n    print(a / b)\nexcept ZeroDivisionError:\n    print('0-ге бөлуге болмайды')\nexcept ValueError:\n    print('Сан енгізіңіз')`]],
+[[`Ені, биіктігі және area() әдісі бар Rectangle класын жасаңыз.`,`class Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n    def area(self):\n        return self.w * self.h`],[`Shape класынан Circle және Square мұрагерлеп, әрқайсысында area() әдісін жазыңыз.`,`class Shape:\n    def area(self):\n        return 0\n\nclass Circle(Shape):\n    def __init__(self, r):\n        self.r = r\n    def area(self):\n        return 3.14 * self.r ** 2\n\nclass Square(Shape):\n    def __init__(self, a):\n        self.a = a\n    def area(self):\n        return self.a ** 2`]],
+[[`datetime арқылы бүгіннен 100 күннен кейінгі күнді шығарыңыз.`,`from datetime import date, timedelta\nprint(date.today() + timedelta(days=100))`],[`Сөздікті json файлына сақтап, қайта оқыңыз.`,`import json\nd = {'аты': 'Дана', 'жасы': 16}\nwith open('d.json', 'w', encoding='utf-8') as f:\n    json.dump(d, f, ensure_ascii=False)\nwith open('d.json', encoding='utf-8') as f:\n    print(json.load(f))`]],
+[[`Сөздер тізімінен ұзындығы 4-тен артықтарын comprehension арқылы үлкен әріппен алыңыз.`,`w = ['алма', 'банан', 'жүзім']\nprint([x.upper() for x in w if len(x) > 4])`],[`Сөздік comprehension арқылы 1-ден 5-ке дейінгі сандардың кубын {сан: куб} түрінде жасаңыз.`,`print({n: n ** 3 for n in range(1, 6)})`]],
+[[`Берілген санға дейінгі жұп сандарды беретін генератор жазыңыз.`,`def evens(n):\n    for i in range(0, n + 1, 2):\n        yield i\n\nprint(list(evens(10)))`],[`Функцияның неше рет шақырылғанын санайтын декоратор жазыңыз.`,`def counter(f):\n    def w(*a):\n        w.calls += 1\n        print('Шақыру:', w.calls)\n        return f(*a)\n    w.calls = 0\n    return w\n\n@counter\ndef hi():\n    print('hi')`]],
+[[`requests арқылы JSON алып, бір өрісті шығарыңыз және желі қатесін try/except арқылы ұстаңыз.`,`import requests\ntry:\n    r = requests.get('https://api.github.com', timeout=5)\n    print(r.json()['current_user_url'])\nexcept requests.RequestException:\n    print('Желі қатесі')`],[`To-do бағдарламасын тапсырмаларды json файлына сақтайтындай және іске қосқанда қайта оқитындай етіңіз.`,`import json, os\ntasks = []\nif os.path.exists('t.json'):\n    with open('t.json', encoding='utf-8') as f:\n        tasks = json.load(f)\n# ... add / list / delete ...\nwith open('t.json', 'w', encoding='utf-8') as f:\n    json.dump(tasks, f, ensure_ascii=False)`]]];
+var LIBS=[
+[`math, random, datetime, json`,`Python-мен бірге келеді, орнату керек емес`,`Математика, кездейсоқ сандар, күн мен уақыт, JSON форматымен жұмыс.`,`Есептеулер, ойындар, есеп беру, деректі файлға сақтау.`],
+[`os және pathlib`,`стандартты`,`Файлдар мен папкаларды басқару, жолдармен жұмыс.`,`Автоматтандыру скрипттері, файлдарды реттеу.`],
+[`re`,`стандартты`,`Мәтіннен үлгі (регулярлы өрнек) бойынша іздеу.`,`Телефон, email тексеру, мәтінді тазалау.`],
+[`requests`,`pip install requests`,`Интернеттен HTTP сұраныс жіберу, API-мен жұмыс.`,`Ауа райы, валюта курсы, GitHub, жасанды интеллект API.`],
+[`NumPy`,`pip install numpy`,`Жылдам сандық массивтер мен матрицалар.`,`Ғылыми есептеулер, суреттерді өңдеу, ML негізі.`],
+[`pandas`,`pip install pandas`,`Кесте түріндегі деректерді (Excel, CSV) оқу және талдау.`,`Деректер талдауы, есептер, статистика.`],
+[`Matplotlib`,`pip install matplotlib`,`Графиктер мен диаграммалар сызу.`,`Деректерді көрнекі көрсету, ғылыми жұмыстар.`],
+[`Flask / FastAPI`,`pip install flask fastapi`,`Жеңіл веб-фреймворктер: сайт және API жасау.`,`Сайттар, мобильді қолданбалардың серверлері, боттарға арналған API.`],
+[`Django`,`pip install django`,`Үлкен сайттарға арналған толық веб-фреймворк (база, әкімші панелі, пайдаланушылар).`,`Интернет-дүкен, платформалар, порталдар.`],
+[`BeautifulSoup`,`pip install beautifulsoup4`,`HTML беттерінен деректі шығарып алу.`,`Веб-скрапинг: бағалар мен жаңалықтарды жинау.`],
+[`Pillow / OpenCV`,`pip install pillow opencv-python`,`Суреттер мен бейнені өңдеу, компьютерлік көру.`,`Сурет өлшемін өзгерту, бет тану, камерамен жұмыс.`],
+[`scikit-learn`,`pip install scikit-learn`,`Классикалық машиналық оқыту алгоритмдері.`,`Болжау, классификация, кластерлеу.`],
+[`PyTorch / TensorFlow`,`pip install torch tensorflow`,`Нейрондық желілер мен терең оқыту құралдары.`,`Сурет тану, тіл модельдері, жасанды интеллект.`],
+[`Tkinter / PyQt`,`Tkinter — стандартты; pip install pyqt6`,`Терезелі (десктоп) қолданбалар жасау.`,`Калькулятор, жеке құралдар, шағын бағдарламалар.`],
+[`Pygame`,`pip install pygame`,`2D ойындар жасау: сурет, дыбыс, басқару.`,`Қарапайым ойындар, симуляциялар.`],
+[`aiogram / python-telegram-bot`,`pip install aiogram`,`Telegram боттарын жазу.`,`Оқу боты, тапсырыс қабылдау, хабарландыру.`],
+[`SQLAlchemy / sqlite3`,`pip install sqlalchemy (sqlite3 — стандартты)`,`Дерекқормен жұмыс.`,`Пайдаланушылар, тапсырыстар, нәтижелерді сақтау.`],
+[`pytest`,`pip install pytest`,`Кодты автоматты тестілеу.`,`Қателерді ерте табу, үлкен жобалардың сапасы.`],
+[`anthropic / openai`,`pip install anthropic openai`,`Жасанды интеллект модельдерімен API арқылы жұмыс.`,`Чат-боттар, мәтін жасау, көмекшілер.`]];
+function lib(){cur=-1;document.getElementById('art').innerHTML='<span class="tag">Анықтамалық</span><h2>Python кітапханалары</h2><p>Кітапхана — дайын код жиынтығы. Орнату: терминалда <b>pip install атауы</b>, кодта: <b>import атауы</b>.</p>'+LIBS.map(function(l){return '<div class="task" style="margin:12px 0"><h3 style="margin:0 0 4px">'+l[0]+'</h3><p style="margin:0 0 6px;color:var(--mute);font-size:14px">'+l[1]+'</p><p style="margin:0 0 6px">'+l[2]+'</p><p style="margin:0"><b>Қайда қолданылады:</b> '+l[3]+'</p></div>'}).join('');document.getElementById('side').classList.remove('open');menu();window.scrollTo(0,0);try{history.replaceState(null,'','#libs')}catch(e){}}
+var flat=[],done={},cur=0,KEY="pycourse_done";
+L.forEach(function(g){g.items.forEach(function(x){flat.push(x)})});
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){done={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function menu(){var h='<button class="lk'+(cur<0?' on':'')+'" id="libbtn"><span class="d"></span>Python кітапханалары</button>',i=0;L.forEach(function(g){h+='<div class="lv">'+g.lv+'</div>';g.items.forEach(function(x){h+='<button class="lk'+(i==cur?' on':'')+(done[i]?' done':'')+'" data-i="'+i+'"><span class="d"></span>'+(i+1)+'. '+x.n+'</button>';i++})});
+document.getElementById("nav").innerHTML=h;
+var n=Object.keys(done).length,p=Math.round(n/flat.length*100);
+document.getElementById("pb").style.width=p+"%";document.getElementById("pc").textContent=n+" / "+flat.length+" сабақ өтілді ("+p+"%)"+(n==flat.length?" 🎉 Құттықтаймыз, курс аяқталды!":"")}
+function show(i){cur=i;var x=flat[i],g="";
+L.forEach(function(l){if(l.items.indexOf(x)>-1)g=l.lv});
+var h='<span class="tag">'+g+'</span><h2>'+(i+1)+'. '+x.n+'</h2><h3>Теория</h3>'+x.t.map(function(p){return"<p>"+esc(p)+"</p>"}).join("")+
+'<h3>Код мысалы</h3><pre>'+esc(x.c)+'</pre><h3>Практика</h3><div id="lvs">'+['Жеңіл','Орта','Қиын'].map(function(n,k){return '<button class="b'+(k?' g':'')+'" data-k="'+k+'">'+n+'</button>'}).join('')+'</div><div class="task"><p style="margin:0" id="tq">'+esc(x.q)+'</p></div>'+
+'<button class="b g" id="sh">Жауабын көру</button><pre id="ans" hidden>'+esc(x.a)+'</pre>'+
+'<h3>Тест</h3>'+[QZ[i]].concat(QZ2[i]||[]).map(function(q,n){return'<div class="task qz" data-n="'+n+'" style="margin-bottom:10px"><p style="margin:0 0 8px">'+(n+1)+'. '+esc(q[0])+'</p>'+q[1].map(function(o,k){return'<button class="b g" data-k="'+k+'">'+esc(o)+'</button>'}).join("")+'<p class="qr" style="margin:8px 0 0"></p></div>'}).join("")+'<div class="nav"><button class="b g" id="pv"'+(i==0?' disabled':'')+'>Алдыңғы</button><button class="b" id="dn">'+(done[i]?'Өтілді ✓':'Сабақты аяқтадым')+'</button><button class="b g" id="nx"'+(i==flat.length-1?' disabled':'')+'>Келесі</button></div>';
+document.getElementById("art").innerHTML=h;
+var T=[[x.q,x.a]].concat(EX[i]);document.querySelectorAll('#lvs button').forEach(function(b){b.onclick=function(){document.getElementById('tq').textContent=T[+b.dataset.k][0];var a=document.getElementById('ans');a.textContent=T[+b.dataset.k][1];a.hidden=true;document.getElementById('sh').textContent='Жауабын көру';document.querySelectorAll('#lvs button').forEach(function(c){c.className='b g'});b.className='b'}});
+document.getElementById("sh").onclick=function(){var a=document.getElementById("ans");a.hidden=!a.hidden;this.textContent=a.hidden?"Жауабын көру":"Жауабын жасыру"};
+var Qs=[QZ[cur]].concat(QZ2[cur]||[]);document.querySelectorAll(".qz").forEach(function(d){d.querySelectorAll("button").forEach(function(b){b.onclick=function(){d.querySelector(".qr").textContent=(+b.dataset.k==Qs[+d.dataset.n][2])?"✓ Дұрыс!":"✗ Қате, тағы бір рет көріңіз."}})});
+document.getElementById("pv").onclick=function(){show(cur-1)};
+document.getElementById("nx").onclick=function(){show(cur+1)};
+document.getElementById("dn").onclick=function(){done[cur]=1;save();show(cur<flat.length-1?cur+1:cur)};
+document.getElementById("side").classList.remove("open");menu();window.scrollTo(0,0);
+try{history.replaceState(null,"","#l"+(i+1))}catch(e){}}
+document.getElementById("nav").onclick=function(e){var b=e.target.closest(".lk");if(b){if(b.dataset.i)show(+b.dataset.i);else lib()}};
+document.getElementById("menu").onclick=function(){document.getElementById("side").classList.toggle("open")};
+var s=parseInt((location.hash||"").replace("#l",""))-1;if(location.hash==='#libs')lib();else show(s>=0&&s<flat.length?s:0);
+</script>
+</body>
+</html>
